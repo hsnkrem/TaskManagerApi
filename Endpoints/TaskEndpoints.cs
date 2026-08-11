@@ -13,7 +13,7 @@ public static class TaskEndpoints
         app.MapGet("/tasks", async (AppDbContext db, ClaimsPrincipal user)=>
         {
             var userIdString = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            int userId = int.Parse(userIdString);
+            int userId = int.Parse(userIdString!);
             var filteredTasks = await db.TaskItems.Where(t => t.UserId == userId).ToListAsync();
             return filteredTasks;
         }).RequireAuthorization();
@@ -21,7 +21,7 @@ public static class TaskEndpoints
         app.MapGet("/tasks/{id}", async (AppDbContext db, int id, ClaimsPrincipal user) =>
         {
             var userIdString = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            int userId = int.Parse(userIdString);
+            int userId = int.Parse(userIdString!);
 
             var task = await db.TaskItems.FindAsync(id);
             if (task is null)
@@ -40,7 +40,7 @@ public static class TaskEndpoints
         app.MapPost("/tasks", async (AppDbContext db, TaskItem newtask, ClaimsPrincipal user) =>
         {
             var userIdString = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            int userId = int.Parse(userIdString);
+            int userId = int.Parse(userIdString!);
             newtask.UserId = userId;
             if (string.IsNullOrWhiteSpace(newtask.Name))
             {
@@ -54,7 +54,7 @@ public static class TaskEndpoints
         app.MapPut("/tasks/{id}", async (AppDbContext db, int id, TaskItem updatedtask, ClaimsPrincipal user) =>
         {
             var userIdString = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            int userId = int.Parse(userIdString);
+            int userId = int.Parse(userIdString!);
 
             var task = await db.TaskItems.FindAsync(id);
             if (task is null) return Results.NotFound();
@@ -75,7 +75,7 @@ public static class TaskEndpoints
         app.MapDelete("/tasks/{id}", async (AppDbContext db, int id, ClaimsPrincipal user) =>
         {
             var userIdString = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            int userId = int.Parse(userIdString);
+            int userId = int.Parse(userIdString!);
 
             var task = await db.TaskItems.FindAsync(id);
             if (task is null) return Results.NotFound();
